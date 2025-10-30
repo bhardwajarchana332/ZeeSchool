@@ -1,0 +1,525 @@
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>School — Single Page Application</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      :root{
+        --primary:#1e88e5; --accent:#ffb300; --bg:#f7f9fc; --card:#ffffff; --text:#233;
+        --max-width:1100px;
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+      .container{max-width:var(--max-width);margin:0 auto;padding:20px}
+
+      /* Header / Nav */
+      header{background:linear-gradient(90deg,var(--primary),#4fc3f7);color:white;padding:12px 0;position:sticky;top:0;z-index:50}
+      .nav{display:flex;align-items:center;gap:16px}
+      .brand{font-weight:700;font-size:1.2rem;margin-right:8px}
+      nav a{color:inherit;text-decoration:none;padding:8px 10px;border-radius:8px}
+      nav a.active, nav a:hover{background:rgba(255,255,255,0.12)}
+      .hamburger{display:none;margin-left:auto}
+
+      /* hero */
+      .hero{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;padding:30px 0}
+      .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(15,23,42,0.06)}
+
+      /* responsive grid */
+      .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+      /* gallery */
+      .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+      .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;cursor:pointer}
+
+      /* features */
+      .feature{display:flex;gap:12px;align-items:flex-start}
+      .badge{background:var(--accent);padding:8px;border-radius:8px;color:#222;font-weight:700}
+
+      /* contact form */
+      form{display:grid;gap:8px}
+      input,textarea,select{padding:10px;border-radius:8px;border:1px solid #e4e7eb;font-size:0.95rem}
+      button{background:var(--primary);color:white;padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
+
+      /* footer */
+      footer{padding:24px 0;text-align:center;color:#6b7280}
+
+      /* small screens */
+      @media (max-width:880px){
+        .hero{grid-template-columns:1fr}
+        .grid-3{grid-template-columns:repeat(2,1fr)}
+        .hamburger{display:block}
+        nav{display:none}
+        nav.open{display:flex;flex-direction:column;gap:6px;padding:12px}
+      }
+
+      /* simple animations */
+      .fade{animation:fadeIn .28s ease both}
+      @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+      /* message */
+      .msg{padding:10px;border-radius:8px;background:linear-gradient(90deg,#e6fffa,#ecfdf5);border:1px solid #bfeee2;color:#064e3b}
+
+      /* mandatory disclosure table */
+      table{width:100%;border-collapse:collapse}
+      th,td{padding:8px;border:1px solid #e6eef6;text-align:left}
+    </style>
+  </head>
+  <body>
+    <div class="heading-container">
+    <img src="IMAGE/SchoolLOGo.png" alt="School Logo" class="logo">
+    <h1 class="school-title">Mount Litera Zee School, Gwalior</h1>
+  </div>
+    <header>
+      <div class="container nav" role="banner">
+    
+        <nav id="mainNav" aria-label="Main navigation">
+          <a href="#home" data-route="home" class="active">Home</a>
+          <a href="#about" data-route="about">About</a>
+          <a href="#studentLife" data-route="studentLife">Student Life</a>
+          <a href="#features" data-route="features">Our Unique Features</a>
+          <a href="#admission" data-route="admission">Admission</a>
+          <a href="#gallery" data-route="gallery">Gallery</a>
+          <a href="#more" data-route="more">More</a>
+          <a href="#disclosure" data-route="disclosure">Mandatory Disclosure</a>
+          <a href="#contact" data-route="contact">Contact</a>
+        </nav>
+        <button class="hamburger" id="hambBtn" aria-label="menu">☰</button>
+      </div>
+    </header>
+
+    <main class="container" id="app">
+      <!-- Dynamic content will be injected here -->
+    </main>
+
+    <footer class="container">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center">
+        <div>© <span id="year"></span> MySchool. All rights reserved.</div>
+        <div>Made with ♥ — Single-file SPA example</div>
+      </div>
+    </footer>
+    <template id="tpl-home">
+      <section class="hero fade">
+        <div>
+          <iframe width="100%" height="315" src="https://www.youtube.com/embed/videoID" frameborder="0" allowfullscreen></iframe>
+
+          <div class="card">
+            <h1>Welcome to MySchool</h1>
+            <p>हमारा ध्येय — छात्रों को समग्र शिक्षा देना। Learn, grow, and thrive in a caring environment.</p>
+            
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              <a href="#admission" class="btn">Apply Now</a>
+              <a href="#contact" class="btn">Get in Touch</a>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <h3>Quick Info</h3>
+            <div class="grid-3">
+              <div><strong>Grades</strong><div>Nursery — 12</div></div>
+              <div><strong>Board</strong><div>CBSE / State</div></div>
+              <div><strong>Location</strong><div>New Delhi</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>News & Announcements</h3>
+            <ul>
+              <li>Open house: 15 October — Register by 10 October.</li>
+              <li>New STEM Lab inaugurated.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-about">
+      <section class="fade">
+        <div class="card">
+          <h2>About Us</h2>
+          <p>MySchool was established with the mission to provide holistic education. We focus on academics, sports, arts and character building.</p>
+          <h4>Vision</h4>
+          <p>To empower learners to become compassionate global citizens.</p>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-studentLife">
+      <section class="fade">
+        <div class="card">
+          <h2>Student Life</h2>
+          <p>Student life at MySchool is active — clubs, sports, cultural events, and community projects.</p>
+          <div class="grid-2" style="margin-top:12px">
+            <div class="card">
+              <h4>Clubs</h4>
+              <ul><li>Science Club</li><li>Debate Club</li><li>Arts & Craft</li></ul>
+            </div>
+            <div class="card">
+              <h4>Sports</h4>
+              <ul><li>Football</li><li>Badminton</li><li>Athletics</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-features">
+      <section class="fade">
+        <div class="card">
+          <h2>Our Unique Features</h2>
+          <div class="feature"><span>🚌</span><div><strong>Transport Facility</strong> - Safe & punctual buses</div></div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+            <div class="feature"><div class="badge">1</div><div><strong>Personalized Learning</strong><div>Individual learning plans for every student.</div></div></div>
+            <div class="feature"><div class="badge">2</div><div><strong>Strong Pastoral Care</strong><div>Counselling and wellbeing programs.</div></div></div>
+            <div class="feature"><div class="badge">3</div><div><strong>Modern Labs</strong><div>STEM labs, maker spaces and library.</div></div></div>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-admission">
+      <section class="fade">
+        <div class="card">
+          <h2>Admission</h2>
+          <p>Please fill the form below to apply.</p>
+          
+          <form id="admissionForm">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+              <input type="text" name="name" placeholder="Student name" required />
+              <input type="text" name="parent" placeholder="Parent / Guardian" required />
+              <input type="email" name="email" placeholder="Email" required />
+              <input type="tel" name="phone" placeholder="Phone" required />
+            </div>
+            
+            <select name="grade" required>
+              <option value="">Select grade</option>
+              <option>Nursery</option>
+              <option>KG</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+              <option>7</option>
+              <option>8</option>
+              <option>9</option>
+              <option>10</option>
+              <option>11</option>
+              <option>12</option>
+            </select>
+            <textarea name="note" rows="4" placeholder="Any note (optional)"></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="submit">Submit Application</button>
+              <a href="prospectus.pdf" download>Download Prospectus</a>
+              <div id="admitMsg" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-gallery">
+      <section class="fade">
+        <div class="card">
+          <h2>Gallery</h2>
+          <div class="gallery" id="galleryGrid">
+            
+            <script>const images = [
+    'img1.jpg', 'img2.jpg', 'img3.jpg', 'img4.jpg'
+  ];
+  </script>
+          </div>
+        </div>
+        <div id="imgModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;padding:20px;z-index:90">
+          <img id="modalImg" src="" alt="preview" style="max-width:100%;max-height:80vh;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.6)">
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-more">
+      <section class="fade">
+        <div class="card">
+          <h2>More</h2>
+          <p>Additional resources, policies, calendar and downloads.</p>
+          <ul>
+            <li>Academic Calendar</li>
+            <li>Fee Structure</li>
+            <li>PTA Information</li>
+          </ul>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-disclosure">
+      <section class="fade">
+        <div class="card">
+  <section id="mandatory-disclosure" class="mandatory-section">
+    <h1>📜 Mandatory Disclosure</h1>
+    <p class="disclaimer-text">
+      As per CBSE and government norms, below are the essential details and declarations of the institution.
+    </p>
+
+    <div class="disclosure-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Sr. No.</th>
+            <th>Document Name</th>
+            <th>Details</th>
+            <th>View / Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Affiliation Certificate</td>
+            <td>CBSE Affiliation Number: 1030742</td>
+            <td><a href="#">View PDF</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Society Registration Certificate</td>
+            <td>Registered under Society Act, 1860</td>
+            <td><a href="#">View PDF</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Building Safety Certificate</td>
+            <td>Issued by Local Authority, 2025</td>
+            <td><a href="#">Download</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Fire Safety Certificate</td>
+            <td>Valid till: 31 March 2026</td>
+            <td><a href="#">View PDF</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Water & Sanitation Certificate</td>
+            <td>Approved by Gwalior Nagar Nigam</td>
+            <td><a href="#">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+          <p>The following information is provided to comply with regulatory requirements.</p>
+          <table>
+            <thead><tr><th>Item</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td>School Name</td><td>MySchool</td></tr>
+              <tr><td>Affiliation</td><td>CBSE / State Board</td></tr>
+              <tr><td>Recognition</td><td>Government recognised</td></tr>
+              <tr><td>Address</td><td>123 School Street, New Delhi</td></tr>
+              <tr><td>Contact</td><td>info@myschool.example | +91 98765 43210</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-contact">
+      <section class="fade">
+        <div class="card">
+          <h2>Contact Us</h2>
+          <p>Write to us and we'll respond within 2 working days.</p>
+          <iframe src="https://www.google.com/maps/embed?pb=..." width="100%" height="300"></iframe>
+
+          <form id="contactForm">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Your email" required />
+            <input type="tel" name="phone" placeholder="Phone (optional)" />
+            <textarea name="message" rows="5" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="submit">Send Message</button>
+              <div id="contactMsg" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </template>
+
+    <script>
+      // Simple hash-based router
+      const routes = {
+        '': 'home',
+        '#': 'home',
+        '#home': 'home',
+        '#about': 'about',
+        '#studentLife': 'studentLife',
+        '#features': 'features',
+        '#admission': 'admission',
+        '#gallery': 'gallery',
+        '#more': 'more',
+        '#disclosure': 'disclosure',
+        '#contact': 'contact'
+      };
+
+      const app = document.getElementById('app');
+      const yearEl = document.getElementById('year'); yearEl.textContent = new Date().getFullYear();
+
+      function setActiveNav(routeName){
+        document.querySelectorAll('nav a').forEach(a=>{
+          a.classList.toggle('active', a.getAttribute('data-route')===routeName);
+        });
+      }
+
+      function renderRoute(){
+        const key = location.hash || '#home';
+        const route = routes[key] || 'home';
+        setActiveNav(route);
+        const tpl = document.getElementById('tpl-'+route);
+        if(!tpl){ app.innerHTML = '<div class="card">Page not found</div>'; return }
+        app.innerHTML = '';
+        const node = tpl.content.cloneNode(true);
+        app.appendChild(node);
+        afterRender(route);
+      }
+
+      function afterRender(route){
+        // gallery images
+        if(route==='gallery'){
+          const images = [
+            'https://picsum.photos/seed/1/800/600',
+            'https://picsum.photos/seed/2/800/600',
+            'https://picsum.photos/seed/3/800/600',
+            'https://picsum.photos/seed/4/800/600',
+            'https://picsum.photos/seed/5/800/600',
+            'https://picsum.photos/seed/6/800/600'
+          ];
+          const grid = document.getElementById('galleryGrid');
+          images.forEach(src=>{
+            const img = document.createElement('img'); img.src = src; img.alt='Gallery image';
+            img.addEventListener('click',()=>{
+              const modal = document.getElementById('imgModal');
+              document.getElementById('modalImg').src = src; modal.style.display='flex';
+            });
+            grid.appendChild(img);
+          });
+          document.getElementById('imgModal').addEventListener('click',()=>{
+            document.getElementById('imgModal').style.display='none';
+          });
+        }
+
+        // admission form
+ if (route === 'contact') {
+  const form = document.getElementById('contactForm');
+  const msg = document.getElementById('contactMsg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = {
+      name: form.name.value,
+      email: form.email.value,
+      phone: form.phone.value,
+      message: form.message.value
+    };
+
+    if (!data.name || !data.email || !data.message) {
+      msg.innerHTML = '<div class="msg">⚠️ Required fields missing.</div>';
+      return;
+    }
+
+    try {
+      const res = await fetch('http://localhost:5000/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      msg.innerHTML = `<div class="msg">${result.msg}</div>`;
+      form.reset();
+    } catch (err) {
+      msg.innerHTML = `<div class="msg" style="background:#ffecec;color:#b00;">⚠️ Server not reachable. Please try again later.</div>`;
+      console.error(err);
+    }
+  });
+}
+
+
+        // small UI bits
+        document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click', ()=>{}));
+      }
+
+      // nav hamburger
+      const hamb = document.getElementById('hambBtn');
+      hamb.addEventListener('click', ()=>{
+        const nav = document.getElementById('mainNav');
+        nav.classList.toggle('open');
+      });
+
+      window.addEventListener('hashchange', renderRoute);
+      window.addEventListener('load', renderRoute);
+
+      // accessibility: focus management when navigation
+      document.addEventListener('click', (e)=>{
+        if(e.target.matches('nav a')){
+          document.getElementById('app').focus();
+        }
+      });
+
+      // Extra: simple keyboard shortcut to go home (press H)
+  // Extra: simple keyboard shortcut to go home (Ctrl + H)
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key.toLowerCase() === 'h') {
+    e.preventDefault(); // Ctrl + H ke default browser action ko rokta hai
+    location.hash = '#home';
+  }
+});
+    </script>
+    
+    <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="IMAGE/SchoolLOGo.png" alt="Mount Litera Zee School Logo">
+      </div>
+
+      <div class="footer-content">
+        <h2>130+ SCHOOLS ACROSS 110+ CITIES IN INDIA</h2>
+        <div class="footer-columns">
+          <div class="footer-column">
+            <h3>School Address:</h3>
+            <p>Mount Litera Zee School, Gwalior<br>
+            📍 Bypass Four Lane Circle, A.B.Road,<br>
+            Rairu, Gwalior, Madhya Pradesh<br>
+            India 474005</p>
+            <p>📞 Mob:- 6260248269 / 03</p>
+            <p>✉️ BHardwajarchana332@gmial.com</p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links:</h3>
+            <a href="#gallery">Gallery</a><br>
+            <a href="#alumni">Alumni</a><br>
+            <a href="#contact">Contact Us</a><br>
+            <a href="#admission">Admission Process</a>
+          </div>
+
+              <div class="footer-column social">
+            
+                <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f" alt="Facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"  alt="Facebook" ></i></a>
+                <a href="#"><i class="fab fa-youtube" alt="YouTube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in" alt="LinkedIn"></i></a>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  </body>
+  </html>
